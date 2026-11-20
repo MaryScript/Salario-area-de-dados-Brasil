@@ -1,0 +1,27 @@
+# Dados brutos e processados (nunca subir para o Git)
+data/*
+!data/.gitkeep
+*.csv
+*.xlsx
+*.xls
+*.parquet
+*.tsv
+*.zip
+
+# Variáveis de ambiente e segredos
+.env
+.env.*
+
+# Python e Jupyter Notebooks
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+
+# Arquivos temporários de sistema operacional e editor
+.DS_Store
+Thumbs.db
+*.log
