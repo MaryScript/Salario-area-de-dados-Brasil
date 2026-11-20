@@ -1,7 +1,5 @@
 ## Estudo de **ETL (Extract, Transform, Load), Análise Exploratória e Modelagem Preditiva** 
 
----
-
 ## 🎯 1. O Problema e a Pergunta de Negócio
 
 O projeto resolve um problema de **classificação multiclasse ordenada** a partir de dados reais do mercado brasileiro de tecnologia e dados:
