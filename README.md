@@ -4,11 +4,9 @@
 > **Instituição:** Universidade do Distrito Federal (UnDF) — Bacharelado em Ciência da Computação  
 > **Autores:** Maria Paula Ferreira e Pedro Cartaxo  
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/)
-
 ---
 
-## 🎯 1. O Problema e a Pergunta de Negócio
+## 1. O Problema e a Pergunta de Negócio
 
 O projeto resolve um problema de **classificação multiclasse ordenada** a partir de dados reais do mercado brasileiro de tecnologia e dados:
 
@@ -19,7 +17,7 @@ O projeto resolve um problema de **classificação multiclasse ordenada** a part
 
 ---
 
-## 🗄️ 2. Fonte de Dados (Extract)
+## 2. Fonte de Dados (Extract)
 
 Os dados provêm da pesquisa **State of Data Brazil 2024–2025**, conduzida pela comunidade **Data Hackers** e disponibilizada publicamente no Kaggle:
 
@@ -36,7 +34,7 @@ Os dados provêm da pesquisa **State of Data Brazil 2024–2025**, conduzida pel
 
 ---
 
-## ⚙️ 3. Arquitetura do Pipeline (ETL & Machine Learning)
+## 3. Arquitetura do Pipeline (ETL & Machine Learning)
 
 O fluxo foi desenhado para garantir **rastreabilidade, reprodutibilidade e ausência total de vazamento de dados (*data leakage*)**:
 
@@ -71,7 +69,7 @@ O fluxo foi desenhado para garantir **rastreabilidade, reprodutibilidade e ausê
 
 ---
 
-## 📁 4. Estrutura do Repositório
+## 4. Estrutura do Repositório
 
 ```text
 ├── data/
@@ -90,15 +88,9 @@ O fluxo foi desenhado para garantir **rastreabilidade, reprodutibilidade e ausê
 
 ---
 
-## 🚀 5. Como Executar o Projeto
+## 5. Como Executar o Projeto
 
-### Opção A: Execução Direta no Google Colab (Recomendado)
-
-1. Clique no selo **"Open in Colab"** no topo deste documento (ou abra o notebook diretamente via GitHub no Colab).
-2. No menu superior do Colab, selecione **Ambiente de execução > Executar tudo** (`Ctrl + F9`).
-3. O notebook carrega os dados, executa todas as etapas de ETL, gera os gráficos e reproduz os resultados dos modelos automaticamente.
-
-### Opção B: Execução Local (VS Code / Jupyter)
+### Opção A: Execução Local (VS Code / Jupyter)
 
 ```bash
 # 1. Clonar o repositório
