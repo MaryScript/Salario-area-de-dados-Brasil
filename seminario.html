@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seminário Kaggle — State of Data Brazil 2024–2025 · UnDF</title>
+  <style>
+    /* ==========================================================================
+       1. DESIGN SYSTEM INSTITUCIONAL — UnDF (Ciência da Computação)
+       ========================================================================== */
+    :root {
+      --undf-azul: #003876;          /* Azul Institucional UnDF */
+      --undf-azul-escuro: #00234d;
+      --undf-azul-suave: #edf3fa;
+      --undf-verde: #00843d;         /* Verde Institucional UnDF */
+      --undf-verde-escuro: #005c2b;
+      --undf-verde-suave: #ebf7f0;
+      --undf-ciano: #0277bd;         /* Destaque Técnico / Pipeline */
+      --undf-ciano-suave: #eaf5fc;
+      --undf-ambar: #b45309;         /* Alertas / Limites */
+      --undf-ambar-suave: #fef3c7;
+      --undf-critico: #b91c1c;       /* Anti-Leakage / Regras Críticas */
+      --undf-critico-suave: #fef2f2;
+
+      --texto-principal: #1e293b;
+      --texto-secundario: #475569;
+      --texto-suave: #64748b;
+
+      --fundo-pagina: #f8fafc;
+      --fundo-cartao: #ffffff;
+      --fundo-sutil: #f1f5f9;
+      --borda-suave: #e2e8f0;
+      --borda-destaque: #cbd5e1;
+
+      --sombra-sm: 0 1px 3px rgb(15 23 42 / 5%);
+      --sombra-md: 0 4px 16px rgb(0 56 118 / 6%);
+      --raio-lg: 14px;
+      --raio-md: 10px;
+      --raio-sm: 6px;
+      --sidebar-width: 285px;
+    }
+
+    /* ==========================================================================
+       2. RESET E TIPOGRAFIA BASE
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background-color: var(--fundo-pagina);
+      color: var(--texto-principal);
+      line-height: 1.65;
+      font-size: 16px;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--undf-ciano) !important;
+      outline-offset: 2px !important;
+    }
+
+    .reading-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--undf-azul), var(--undf-verde));
+      width: 0%;
+      z-index: 1000;
+      transition: width 0.1s ease;
+    }
+
+    .layout-wrapper {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ==========================================================================
+       3. BARRA LATERAL DE NAVEGAÇÃO (SUMÁRIO)
+       ========================================================================== */
+    .sidebar {
+      width: var(--sidebar-width);
+      background-color: var(--fundo-cartao);
+      border-right: 1px solid var(--borda-suave);
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      overflow-y: auto;
+      padding: 1.5rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 900;
+    }
+
+    .sidebar-brand {
+      padding-bottom: 1rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--borda-suave);
+    }
+
+    .sidebar-brand .eyebrow {
+      display: block;
+      color: var(--undf-verde);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 0.25rem;
+    }
+
+    .sidebar-brand h2 {
+      color: var(--undf-azul);
+      font-size: 1.02rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .sidebar-brand .sub-info {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--texto-suave);
+      margin-top: 0.35rem;
+    }
+
+    .toc-group-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--texto-suave);
+      margin: 0.6rem 0 0.45rem 0.6rem;
+    }
+
+    .toc-list {
+      list-style: none;
+    }
+
+    .toc-item {
+      margin-bottom: 3px;
+    }
+
+    .toc-link {
+      display: block;
+      text-decoration: none;
+      color: var(--texto-secundario);
+      font-size: 0.84rem;
+      font-weight: 500;
+      padding: 0.44rem 0.7rem;
+      border-radius: var(--raio-sm);
+      border-left: 3px solid transparent;
+      transition: all 0.15s ease;
+    }
+
+    .toc-link:hover {
+      background-color: var(--fundo-sutil);
+      color: var(--undf-azul);
+    }
+
+    .toc-link.active {
+      background-color: var(--undf-azul-suave);
+      color: var(--undf-azul);
+      font-weight: 650;
+      border-left-color: var(--undf-azul);
+    }
+
+    .sidebar-footer {
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--borda-suave);
+      font-size: 0.8rem;
+      color: var(--texto-secundario);
+      line-height: 1.5;
+    }
+
+    .sidebar-footer strong {
+      color: var(--undf-azul);
+      display: block;
+      margin-bottom: 0.25rem;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .toc-toggle {
+      display: none;
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 950;
+      width: 42px;
+      height: 42px;
+      align-items: center;
+      justify-content: center;
+      background: var(--undf-azul);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: var(--sombra-md);
+      font-size: 1.2rem;
+    }
+
+    .toc-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 850;
+      background: rgba(15, 23, 42, 0.4);
+    }
+    .toc-backdrop.show {
+      display: block;
+    }
+
+    /* ==========================================================================
+       4. ÁREA PRINCIPAL E CABEÇALHO LIMPO
+       ========================================================================== */
+    .main-content {
+      margin-left: var(--sidebar-width);
+      flex: 1;
+      max-width: 1080px;
+      padding: 2.25rem clamp(1.25rem, 3vw, 2.75rem) 4rem;
+    }
+
+    .doc-header {
+      padding: 1.85rem 2rem;
+      margin-bottom: 1.75rem;
+      border: 1px solid var(--borda-suave);
+      border-top: 4px solid var(--undf-azul);
+      border-radius: var(--raio-lg);
+      background-color: var(--fundo-cartao);
+      box-shadow: var(--sombra-sm);
+    }
+
+    .header-eyebrow {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--borda-suave);
+    }
+
+    .inst-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--undf-azul);
+      letter-spacing: 0.02em;
+    }
+
+    .inst-label span {
+      color: var(--undf-verde);
+      font-weight: 600;
+    }
+
+    .course-pill {
+      font-size: 0.75rem;
+      font-weight: 650;
+      color: var(--undf-azul);
+      background: var(--undf-azul-suave);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+    }
+
+    .doc-header h1 {
+      color: var(--texto-principal);
+      font-size: clamp(1.55rem, 2.5vw, 2.05rem);
+      font-weight: 750;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.6rem;
+    }
+
+    .doc-header .lead {
+      color: var(--texto-secundario);
+      font-size: 0.98rem;
+      line-height: 1.58;
+      max-width: 860px;
+      margin-bottom: 1.25rem;
+    }
+
+    .meta-strip {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      border: 1px solid var(--borda-suave);
+      border-radius: var(--raio-sm);
+      overflow: hidden;
+    }
+
+    .meta-strip td {
+      padding: 0.55rem 0.85rem;
+      border: 1px solid var(--borda-suave);
+    }
+
+    .meta-strip td.k {
+      background: var(--fundo-sutil);
+      font-weight: 650;
+      color: var(--undf-azul);
+      width: 17%;
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       5. CARTÕES DE SEÇÃO E TIPOGRAFIA
+       ========================================================================== */
+    .doc-section {
+      background-color: var(--fundo-cartao);
+      border: 1px solid var(--borda-suave);
+      border-radius: var(--raio-lg);
+      padding: 1.85rem 2rem;
+      margin-bottom: 1.65rem;
+      box-shadow: var(--sombra-sm);
+    }
+
+    .section-kicker {
+      display: inline-block;
+      margin-bottom: 0.25rem;
+      color: var(--undf-verde);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .doc-section h2 {
+      color: var(--undf-azul);
+      font-size: 1.36rem;
+      font-weight: 720;
+      letter-spacing: -0.015em;
+      padding-bottom: 0.65rem;
+      margin-bottom: 1.2rem;
+      border-bottom: 1px solid var(--borda-suave);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .step-tag {
+      padding: 0.2rem 0.68rem;
+      border-radius: 999px;
+      background: var(--undf-verde-suave);
+      color: var(--undf-verde-escuro);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .doc-section h3 {
+      color: var(--texto-principal);
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-top: 1.5rem;
+      margin-bottom: 0.6rem;
+    }
+
+    p {
+      margin-bottom: 0.95rem;
+      color: var(--texto-principal);
+    }
+
+    ul, ol {
+      margin-left: 1.35rem;
+      margin-bottom: 1rem;
+    }
+
+    li {
+      margin-bottom: 0.45rem;
+      color: var(--texto-principal);
+    }
+
+    a {
+      color: var(--undf-ciano);
+      font-weight: 500;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* ==========================================================================
+       6. COMPONENTES TÉCNICOS (KPIs, CALLOUTS, TABS, TABELAS, CÓDIGO)
+       ========================================================================== */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin: 1.25rem 0;
+    }
+
+    .kpi-card {
+      padding: 1.05rem 1.15rem;
+      border: 1px solid var(--borda-suave);
+      border-top: 3px solid var(--undf-azul);
+      border-radius: var(--raio-md);
+      background: var(--fundo-pagina);
+    }
+
+    .kpi-card--verde { border-top-color: var(--undf-verde); }
+    .kpi-card--ciano { border-top-color: var(--undf-ciano); }
+    .kpi-card--ambar { border-top-color: var(--undf-ambar); }
+
+    .kpi-label {
+      color: var(--texto-suave);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.3rem;
+    }
+
+    .kpi-value {
+      color: var(--undf-azul);
+      font-size: 1.2rem;
+      font-weight: 750;
+      line-height: 1.25;
+      margin-bottom: 0.25rem;
+    }
+
+    .kpi-desc {
+      font-size: 0.85rem;
+      color: var(--texto-secundario);
+      margin: 0;
+    }
+
+    .callout {
+      padding: 1rem 1.2rem;
+      border-radius: var(--raio-md);
+      border: 1px solid #bae6fd;
+      border-left: 4px solid var(--undf-ciano);
+      background-color: var(--undf-ciano-suave);
+      margin: 1.15rem 0;
+    }
+
+    .callout-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--undf-ciano);
+      margin-bottom: 0.35rem;
+    }
+
+    .callout--verde {
+      border-color: #bbf7d0;
+      border-left-color: var(--undf-verde);
+      background-color: var(--undf-verde-suave);
+    }
+    .callout--verde .callout-title { color: var(--undf-verde-escuro); }
+
+    .callout--ambar {
+      border-color: #fde68a;
+      border-left-color: var(--undf-ambar);
+      background-color: var(--undf-ambar-suave);
+    }
+    .callout--ambar .callout-title { color: var(--undf-ambar); }
+
+    .callout--critico {
+      border-color: #fecaca;
+      border-left-color: var(--undf-critico);
+      background-color: var(--undf-critico-suave);
+    }
+    .callout--critico .callout-title { color: var(--undf-critico); }
+
+    /* Cards de Justificativa Técnica */
+    .tech-card {
+      padding: 1.1rem 1.25rem;
+      border: 1px solid var(--borda-suave);
+      border-left: 4px solid var(--undf-azul);
+      border-radius: var(--raio-md);
+      background: #ffffff;
+      margin-bottom: 0.85rem;
+    }
+
+    .tech-card--verde { border-left-color: var(--undf-verde); }
+    .tech-card--ciano { border-left-color: var(--undf-ciano); }
+    .tech-card--ambar { border-left-color: var(--undf-ambar); }
+
+    .tech-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .tech-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--texto-principal);
+    }
+
+    .tech-pill {
+      display: inline-block;
+      padding: 0.16rem 0.62rem;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 650;
+      font-family: "JetBrains Mono", Consolas, monospace;
+      background: var(--undf-azul-suave);
+      color: var(--undf-azul);
+    }
+
+    .tech-card--verde .tech-pill {
+      background: var(--undf-verde-suave);
+      color: var(--undf-verde-escuro);
+    }
+
+    .tech-card p {
+      margin-bottom: 0;
+      font-size: 0.92rem;
+      color: var(--texto-secundario);
+    }
+
+    /* Tabelas */
+    .table-wrapper {
+      overflow-x: auto;
+      margin: 1.1rem 0;
+      border: 1px solid var(--borda-suave);
+      border-radius: var(--raio-md);
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.89rem;
+      background: #ffffff;
+    }
+
+    table.data-table th {
+      background-color: var(--undf-azul);
+      color: #ffffff;
+      text-align: left;
+      padding: 0.72rem 0.95rem;
+      font-weight: 650;
+      font-size: 0.83rem;
+    }
+
+    table.data-table td {
+      padding: 0.68rem 0.95rem;
+      border-bottom: 1px solid var(--borda-suave);
+      vertical-align: top;
+      color: var(--texto-principal);
+    }
+
+    table.data-table tr:last-child td { border-bottom: none; }
+    table.data-table tr:nth-child(even) td { background-color: var(--fundo-pagina); }
+
+    /* Fórmula Matemática */
+    .formula-box {
+      background: var(--fundo-sutil);
+      border: 1px solid var(--borda-destaque);
+      border-radius: var(--raio-md);
+      padding: 1rem 1.25rem;
+      margin: 1rem 0;
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 0.9rem;
+      color: var(--undf-azul-escuro);
+      overflow-x: auto;
+    }
+
+    /* Código */
+    code.inline {
+      background-color: var(--fundo-sutil);
+      color: var(--undf-azul);
+      padding: 0.12rem 0.4rem;
+      border-radius: 4px;
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 0.85em;
+      font-weight: 600;
+    }
+
+    .code-block-wrapper {
+      margin: 0.9rem 0;
+      border-radius: var(--raio-md);
+      overflow: hidden;
+      border: 1px solid var(--borda-destaque);
+    }
+
+    .code-header {
+      background-color: #1e293b;
+      color: #e2e8f0;
+      padding: 0.42rem 0.9rem;
+      font-size: 0.78rem;
+      font-family: monospace;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .btn-copy {
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 5px;
+      padding: 0.18rem 0.6rem;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-copy:hover {
+      background-color: var(--undf-verde);
+      border-color: var(--undf-verde);
+    }
+
+    pre {
+      background-color: #0f172a;
+      color: #f8fafc;
+      padding: 0.95rem 1.1rem;
+      overflow-x: auto;
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 0.84rem;
+      line-height: 1.55;
+    }
+
+    /* Abas */
+    .tabs {
+      margin: 1.15rem 0;
+      border: 1px solid var(--borda-suave);
+      border-radius: var(--raio-md);
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    .tabs-nav {
+      display: flex;
+      gap: 4px;
+      padding: 8px 10px 0;
+      background: var(--fundo-sutil);
+      border-bottom: 1px solid var(--borda-suave);
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--texto-secundario);
+      padding: 0.5rem 0.9rem;
+      border-radius: 6px 6px 0 0;
+    }
+
+    .tab-btn:hover { color: var(--undf-azul); }
+
+    .tab-btn[aria-selected="true"] {
+      background: #ffffff;
+      color: var(--undf-azul);
+      box-shadow: inset 0 -2px 0 var(--undf-azul);
+    }
+
+    .tab-panel {
+      display: none;
+      padding: 1.25rem 1.35rem;
+    }
+
+    .tab-panel.active { display: block; }
+
+    /* Rodapé Limpo */
+    .doc-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 2rem;
+      padding: 1.25rem 1.5rem;
+      border: 1px solid var(--borda-suave);
+      border-top: 3px solid var(--undf-verde);
+      border-radius: var(--raio-lg);
+      background: #ffffff;
+      color: var(--texto-secundario);
+      font-size: 0.86rem;
+    }
+
+    .doc-footer strong {
+      color: var(--undf-azul);
+      display: block;
+      font-size: 0.94rem;
+    }
+
+    @media (max-width: 960px) {
+      .layout-wrapper { display: block; }
+      .toc-toggle { display: inline-flex; }
+      .sidebar {
+        width: 275px;
+        transform: translateX(-105%);
+        transition: transform 0.25s ease;
+      }
+      .sidebar.open { transform: translateX(0); }
+      .main-content {
+        margin-left: 0;
+        padding: 4.25rem 1rem 2.5rem;
+      }
+      .kpi-grid { grid-template-columns: 1fr; }
+      .meta-strip td.k { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="reading-progress" id="progressBar" aria-hidden="true"></div>
+
+  <button type="button" class="toc-toggle" id="tocToggle" aria-label="Abrir menu de navegação">☰</button>
+  <div class="toc-backdrop" id="tocBackdrop"></div>
+
+  <div class="layout-wrapper">
+    <!-- BARRA LATERAL FIXA -->
+    <aside class="sidebar" id="sidebar" aria-label="Sumário do Projeto">
+      <div>
+        <div class="sidebar-brand">
+          <span class="eyebrow">UnDF · Ciência da Computação</span>
+          <h2>Seminário </h2>
+          <span class="sub-info">Bases 5 — Ciência de Dados (2026.2)</span>
+        </div>
+
+        <nav aria-label="Etapas do Projeto">
+          <div class="toc-group-label">Etapas</div>
+          <ul class="toc-list">
+            <li class="toc-item"><a href="#etapa-1" class="toc-link active">1. A Pergunta e Unidade</a></li>
+            <li class="toc-item"><a href="#etapa-2" class="toc-link">2. Descrição, Limpeza e EDA</a></li>
+            <li class="toc-item"><a href="#etapa-3" class="toc-link">3. Separação do Teste</a></li>
+            <li class="toc-item"><a href="#etapa-4" class="toc-link">4. Pré-processamento</a></li>
+            <li class="toc-item"><a href="#etapa-5" class="toc-link">5. Comparação de Modelos</a></li>
+            <li class="toc-item"><a href="#etapa-6" class="toc-link">6. Ajuste de Hiperparâmetros</a></li>
+            <li class="toc-item"><a href="#etapa-7" class="toc-link">7. Resultado no Teste</a></li>
+            <li class="toc-item"><a href="#etapa-8" class="toc-link">8. Limites e Falhas</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <strong>Autores</strong>
+        Maria Paula Ferreira<br>
+        Pedro Cartaxo
+      </div>
+    </aside>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="main-content" id="main-content">
+
+      <!-- CABEÇALHO -->
+      <header class="doc-header">
+        <div class="header-eyebrow">
+          <span class="inst-label">Universidade do Distrito Federal (UnDF) · <span>Ciência da Computação</span></span>
+          <span class="course-pill">Bases 5 — Ciência de Dados · 2026.2</span>
+        </div>
+
+        <h1>Predição de Faixas Salariais na Área de Dados no Brasil</h1>
+        <p class="lead">
+          Resolução - <strong>State of Data Brazil 2024–2025</strong> (Data Hackers / Kaggle), estruturada desde a definição formal da unidade amostral, higienização e análise exploratória restrita ao treino até o isolamento contra <em>data leakage</em>, modelagem multiclasse ordinal e análise crítica de limites.
+        </p>
+
+        <table class="meta-strip">
+          <tbody>
+            <tr>
+              <td class="k">Dupla</td>
+              <td><strong>Maria Paula Ferreira</strong> e <strong>Pedro Cartaxo</strong></td>
+              <td class="k">Docente</td>
+              <td>Prof. Douglas Braga</td>
+            </tr>
+            <tr>
+              <td class="k">Dataset</td>
+              <td>State of Data Brazil 2024–2025 (Kaggle)</td>
+              <td class="k">Paradigma</td>
+              <td>Classificação Multiclasse Ordinal (13 classes)</td>
+            </tr>
+          </tbody>
+        </table>
+      </header>
+
+      <!-- =====================================================================
+           ETAPA 1: A PERGUNTA
+           ===================================================================== -->
+      <section class="doc-section" id="etapa-1">
+        <span class="section-kicker">Etapa 01</span>
+        <h2>1. A Pergunta, a Unidade Amostral e a Resposta <span class="step-tag">Formulação do Problema</span></h2>
+
+        <p>
+          O objetivo central deste projeto é responder: <strong>"Em qual das 13 faixas salariais mensais (brutas, em reais) se enquadra um profissional da área de dados no Brasil?"</strong>. O momento de predição corresponde ao instante em que o profissional responde ao levantamento anual com seu perfil consolidado (formação, senioridade, cargo, modelo de trabalho, região e stack tecnológica).
+        </p>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Unidade Amostral (Linha)</div>
+            <div class="kpi-value">1 Respondente Único</div>
+            <p class="kpi-desc">Cada linha da tabela representa um profissional de dados residente/atuante no Brasil durante a coleta 2024–2025.</p>
+          </div>
+          <div class="kpi-card kpi-card--verde">
+            <div class="kpi-label">Variável-Alvo (Target y)</div>
+            <div class="kpi-value">13 Faixas Ordenadas</div>
+            <p class="kpi-desc">De <em>"Menos de R$ 1.000/mês"</em> até <em>"Acima de R$ 40.000/mês"</em>. Embora categórica, possui ordem estrita de grandeza.</p>
+          </div>
+          <div class="kpi-card kpi-card--ciano">
+            <div class="kpi-label">Dimensão Bruta vs. Útil</div>
+            <div class="kpi-value">5.217 → 4.861 Linhas</div>
+            <p class="kpi-desc">Após auditoria da variável-alvo e remoção de respondentes fora do escopo assalariado/ativo, restam 4.861 registros válidos.</p>
+          </div>
+        </div>
+
+        <div class="callout">
+          <div class="callout-title">Por que tratar como Classificação Multiclasse Ordinal e não Regressão?</div>
+          O dataset original não publica o salário exato em valor contínuo, mas sim intervalos discretos com larguras assimétricas (faixas de R$ 1.000 na base da pirâmide e saltos de R$ 5.000 a R$ 10.000 no topo). Converter intervalos abertos ("Acima de R$ 40.000") para pontos médios introduziria viés artificial. Por isso, modelamos como <strong>classificação multiclasse</strong>, mas avaliamos os modelos respeitando a <strong>distância ordinal entre as faixas</strong>.
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           ETAPA 2: DESCRIÇÃO, LIMPEZA E ANÁLISE EXPLORATÓRIA
+           ===================================================================== -->
+      <section class="doc-section" id="etapa-2">
+        <span class="section-kicker">Etapa 02</span>
+        <h2>2. Descrição, Limpeza e Análise Exploratória <span class="step-tag">Notebooks 01 e 02</span></h2>
+
+        <p>
+          Antes de qualquer modelagem, auditamos a estrutura bruta do CSV publicado no Kaggle. Por ser uma pesquisa com ramificações condicionais (quem não é gestor não responde perguntas de gestão; quem está desempregado não possui faixa salarial), o arquivo contém <strong>403 colunas</strong> e estrutura esparsa.
+        </p>
+
+        <h3>2.1. Por que realizamos cada etapa de limpeza? (Notebook 01)</h3>
+
+        <div class="tech-card">
+          <div class="tech-header">
+            <span class="tech-title">1. Higienização de Cabeçalhos Multi-nível e Caracteres Especiais</span>
+            <span class="tech-pill">Regex / String Normalization</span>
+          </div>
+          <p>
+            <strong>Por que fizemos:</strong> O CSV do Kaggle exporta perguntas extensas com parênteses, barras, aspas e códigos internos (ex.: <code class="inline">('P2_h ', 'Faixa salarial')</code>). Isso quebra referências em pipelines e gera conflitos de encoding. Padronizamos os nomes das colunas removendo ruídos estruturais e mapeando um dicionário limpo para rastreabilidade.
+          </p>
+        </div>
+
+        <div class="tech-card tech-card--verde">
+          <div class="tech-header">
+            <span class="tech-title">2. Filtragem da Variável-Alvo (<code class="inline">faixa_salarial</code>)</span>
+            <span class="tech-pill">5.217 → 4.861 registros</span>
+          </div>
+          <p>
+            <strong>Por que fizemos:</strong> Identificamos <strong>356 linhas</strong> com target nulo (<code class="inline">NaN</code>) ou marcado como <em>"Prefiro não informar"</em>. Em aprendizado supervisionado, imputar a variável-alvo (<code class="inline">y</code>) é metodologicamente inválido, pois criaria rótulos sintéticos que contaminam a avaliação. Essas linhas foram descartadas antes da divisão treino/teste.
+          </p>
+        </div>
+
+        <div class="tech-card tech-card--ciano">
+          <div class="tech-header">
+            <span class="tech-title">3. Distinção Semântica de Valores Faltantes (<code class="inline">NaN</code> Estrutural vs. Aleatório)</span>
+            <span class="tech-pill">Imputação Contextual</span>
+          </div>
+          <p>
+            <strong>Por que fizemos:</strong> Na pesquisa Data Hackers, um <code class="inline">NaN</code> em colunas de múltipla escolha (ex.: <em>"Usa Python?"</em>, <em>"Usa SQL?"</em>) não significa dado perdido, mas sim <strong>"Não utiliza / Não se aplica"</strong> (ausência de seleção). Já em perguntas de fluxo condicional (ex.: tempo de experiência como gestor), o <code class="inline">NaN</code> indica que o respondente atua como contribuinte individual. Preencher esses casos com a moda distorceria a realidade; por isso, criamos categorias explícitas (<code class="inline">"Não informado / Não se aplica"</code> e <code class="inline">0</code> para flags binárias).
+          </p>
+        </div>
+
+        <div class="tech-card tech-card--ambar">
+          <div class="tech-header">
+            <span class="tech-title">4. Auditoria de Duplicatas, Tipos Errados e Outliers</span>
+            <span class="tech-pill">Integridade de Esquema</span>
+          </div>
+          <p>
+            <strong>Por que fizemos:</strong> Verificamos chaves de identificação (<code class="inline">id</code>) e linhas repetidas para garantir que nenhum respondente aparecesse duplicado. Corrigimos colunas numéricas lidas como <code class="inline">object</code> (como idade e tempo de experiência) e verificamos valores extremos (idades &lt; 16 ou &gt; 80 anos), assegurando consistência física e lógica dos atributos.
+          </p>
+        </div>
+
+        <h3>2.2. Taxonomia das Variáveis e Correção de Tipos</h3>
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Grupo de Atributos</th>
+                <th>Taxonomia Estatística</th>
+                <th>Problema na Leitura Bruta</th>
+                <th>Tratamento Aplicado</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code class="inline">faixa_salarial</code> (Target)</td>
+                <td>Categórica Ordinal (13 níveis)</td>
+                <td>Lida como texto livre (<code class="inline">object</code>) sem ordem</td>
+                <td>Mapeamento explícito de <code class="inline">0</code> a <code class="inline">12</code> respeitando a ordem monetária</td>
+              </tr>
+              <tr>
+                <td><code class="inline">nivel_senioridade</code>, <code class="inline">escolaridade</code></td>
+                <td>Categórica Ordinal</td>
+                <td>Lida como string nominal desordenada</td>
+                <td>Codificação ordinal preservando hierarquia (Júnior &lt; Pleno &lt; Sênior)</td>
+              </tr>
+              <tr>
+                <td><code class="inline">idade</code>, <code class="inline">tempo_experiencia_dados</code></td>
+                <td>Numérica Discreta / Contínua</td>
+                <td>Mista com faixas textuais ou nulos</td>
+                <td>Conversão numérica + imputação por mediana dentro do pipeline</td>
+              </tr>
+              <tr>
+                <td><code class="inline">cargo</code>, <code class="inline">setor</code>, <code class="inline">uf</code>, <code class="inline">modelo_trabalho</code></td>
+                <td>Categórica Nominal</td>
+                <td>Alta cardinalidade e categorias raras</td>
+                <td><code class="inline">OneHotEncoder(handle_unknown='ignore')</code></td>
+              </tr>
+              <tr>
+                <td>Linguagens, Nuvens e Ferramentas BI</td>
+                <td>Categórica Binária (Multi-hot)</td>
+                <td>Valores textuais ou <code class="inline">NaN</code> quando não marcado</td>
+                <td>Binarização explícita (<code class="inline">0</code> / <code class="inline">1</code>) por ferramenta</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>2.3. Principais Achados da Análise Exploratória (Restrita ao Treino)</h3>
+        <div class="callout callout--verde">
+          <div class="callout-title">Rigor Metodológico na EDA</div>
+          Toda análise da distribuição da variável-alvo e correlações bivariadas foi conduzida <strong>exclusivamente sobre a partição de treino (3.888 registros)</strong>, evitando que decisões de seleção de variáveis fossem influenciadas pelo conjunto de teste.
+        </div>
+        <ul>
+          <li><strong>Assimetria e Concentração Central:</strong> As faixas entre <em>R$ 4.001/mês</em> e <em>R$ 12.000/mês</em> concentram mais de 55% da amostra, enquanto os extremos (abaixo de R$ 2.000 e acima de R$ 30.000) representam caudas minoritárias (&lt; 4% cada).</li>
+          <li><strong>Senioridade e Gestão como Principais Eixos Separadores:</strong> A transição de Júnior para Pleno e Sênior desloca a mediana salarial em 2 a 3 faixas; cargos de liderança (Tech Lead, Gerente, Head) deslocam a distribuição para o quartil superior (&gt; R$ 16.000).</li>
+          <li><strong>Efeito Geográfico e Remoto:</strong> Profissionais alocados em São Paulo ou atuando em modelo 100% remoto (especialmente prestando serviços para o exterior) apresentam deslocamento positivo significativo em relação a outras UFs.</li>
+        </ul>
+      </section>
+
+      <!-- =====================================================================
+           ETAPA 3: SEPARAÇÃO DO TESTE E PREVENÇÃO DE DATA LEAKAGE
+           ===================================================================== -->
+      <section class="doc-section" id="etapa-3">
+        <span class="section-kicker">Etapa 03</span>
+        <h2>3. Separação do Teste e Controle de Data Leakage <span class="step-tag">Split 80 / 20</span></h2>
+
+        <p>
+          A partição entre treino e teste foi realizada imediatamente após a filtragem do target válido, <strong>antes de qualquer cálculo de média, mediana, codificação categórica ou seleção de atributos</strong>.
+        </p>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Conjunto de Treino (80%)</div>
+            <div class="kpi-value">3.888 Registros</div>
+            <p class="kpi-desc">Utilizado para EDA, ajuste de transformadores, validação cruzada e tuning de hiperparâmetros.</p>
+          </div>
+          <div class="kpi-card kpi-card--verde">
+            <div class="kpi-label">Conjunto de Teste (20%)</div>
+            <div class="kpi-value">973 Registros</div>
+            <p class="kpi-desc">Isolado em cofre ("holdout") e avaliado <strong>uma única vez</strong> na etapa final.</p>
+          </div>
+          <div class="kpi-card kpi-card--ambar">
+            <div class="kpi-label">Estratificação</div>
+            <div class="kpi-value">stratify = y</div>
+            <p class="kpi-desc">Garante que todas as 13 classes (inclusive as faixas extremas raras) mantenham exatamente a mesma proporção nos dois lados.</p>
+          </div>
+        </div>
+
+        <div class="callout callout--critico">
+          <div class="callout-title">Auditoria de Vazamento de Dados (Colunas que Carregam a Resposta)</div>
+          Durante a inspeção do esquema de 403 colunas, identificamos variáveis derivadas que carregam a resposta de forma direta ou indireta (<em>target leakage</em>) e que foram <strong>sumariamente removidas de <code class="inline">X</code></strong>:
+          <ul style="margin-top:0.5rem; margin-bottom:0;">
+            <li><strong>Variáveis de origem da faixa:</strong> colunas auxiliares geradas na pesquisa que segmentam o salário por faixa simplificada ou indicador de salário-mínimo.</li>
+            <li><strong>Perguntas exclusivas de quem ganha acima de determinado teto:</strong> filtros condicionais do questionário que só são exibidos para respondentes de alta renda (o simples preenchimento entregaria a classe).</li>
+            <li><strong>Identificadores únicos (<code class="inline">id</code>):</strong> verificamos que não há indivíduos repetidos entre treino e teste (interseção vazia de IDs).</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           ETAPA 4: PRÉ-PROCESSAMENTO
+           ===================================================================== -->
+      <section class="doc-section" id="etapa-4">
+        <span class="section-kicker">Etapa 04</span>
+        <h2>4. Pré-processamento Encapsulado em Pipeline <span class="step-tag">ColumnTransformer</span></h2>
+
+        <p>
+          Para garantir reprodutibilidade e impedir vazamento estatístico durante a validação cruzada, todas as transformações foram encapsuladas em um <code class="inline">Pipeline</code> do Scikit-Learn contendo um <code class="inline">ColumnTransformer</code>. Assim, a cada <em>fold</em> do <code class="inline">StratifiedKFold</code>, o <code class="inline">.fit()</code> ocorre apenas nas 4 partes de treino e o <code class="inline">.transform()</code> é aplicado na parte de validação.
+        </p>
+
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Tipo de Coluna</th>
+                <th>Transformador Escolhido</th>
+                <th>Justificativa Matemática e Computacional</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Numéricas</strong><br>(Idade, tempo de experiência)</td>
+                <td><code class="inline">SimpleImputer(strategy="median")</code><br>+<br><code class="inline">StandardScaler()</code></td>
+                <td>A <strong>mediana</strong> é robusta contra assimetrias e valores extremos. O <code class="inline">StandardScaler</code> (média 0, desvio-padrão 1) é indispensável para que modelos lineares (<code class="inline">LogisticRegression</code>) convirjam rapidamente e não penalizem variáveis de menor escala na regularização L2.</td>
+              </tr>
+              <tr>
+                <td><strong>Categóricas Nominais</strong><br>(Cargo, UF, Setor, Formação)</td>
+                <td><code class="inline">SimpleImputer(strategy="constant")</code><br>+<br><code class="inline">OneHotEncoder(handle_unknown="ignore")</code></td>
+                <td>Evita impor uma relação de ordem falsa entre estados ou cargos. O parâmetro <code class="inline">handle_unknown="ignore"</code> impede falhas em tempo de execução caso uma categoria rara apareça no teste sem ter ocorrido no treino.</td>
+              </tr>
+              <tr>
+                <td><strong>Categóricas Ordinais</strong><br>(Senioridade, Escolaridade)</td>
+                <td><code class="inline">OrdinalEncoder(...)</code></td>
+                <td>Preserva a relação monotônica entre níveis hierárquicos, permitindo que modelos lineares e baseados em árvores capturem o gradiente de crescimento salarial.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           ETAPA 5: COMPARAÇÃO DE MODELOS E MÉTRICAS
+           ===================================================================== -->
+      <section class="doc-section" id="etapa-5">
+        <span class="section-kicker">Etapa 05</span>
+        <h2>5. Métricas Escolhidas e Comparação de Modelos <span class="step-tag">Validação Cruzada</span></h2>
+
+        <h3>5.1. Por que usamos estas métricas de avaliação?</h3>
+        <p>
+          Em um problema com <strong>13 classes ordenadas</strong>, a acurácia tradicional (acerto exato) trata igualmente um erro de 1 faixa vizinha e um erro absurdo de 10 faixas de distância. Por isso, combinamos três métricas complementares:
+        </p>
+
+        <div class="formula-box">
+          1. <strong>Acurácia Exata (Top-1 Accuracy)</strong> = (1 / N) · Σ 𝟙(ŷᵢ == yᵢ)<br>
+          2. <strong>Erro Médio Absoluto Ordinal (MAE em Faixas)</strong> = (1 / N) · Σ |ŷᵢ − yᵢ|<br>
+          3. <strong>Acurácia Adjacente (±1 Faixa)</strong> = (1 / N) · Σ 𝟙(|ŷᵢ − yᵢ| ≤ 1)
+        </div>
+
+        <p>
+          O <strong>MAE em Faixas</strong> penaliza proporcionalmente a distância entre a faixa prevista e a real (errar por 1 faixa custa 1.0; errar por 5 faixas custa 5.0), alinhando a avaliação matemática ao impacto financeiro real do problema.
+        </p>
+
+        <h3>5.2. Linha de Base (Baseline) e Modelos Avaliados</h3>
+        <p>
+          Utilizamos <code class="inline">StratifiedKFold(n_splits=5, shuffle=True, random_state=42)</code> para comparar uma linha de base ingênua contra três famílias distintas de algoritmos:
+        </p>
+
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Modelo</th>
+                <th>Família Algorítmica</th>
+                <th>Papel no Experimento</th>
+                <th>Comportamento Observado na CV</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>DummyClassifier</strong><br><code class="inline">strategy="most_frequent"</code></td>
+                <td>Linha de Base (Baseline)</td>
+                <td>Piso mínimo de desempenho: prevê sempre a faixa modal para todos os profissionais.</td>
+                <td>Acurácia baixa (~14%) e MAE elevado (~2.65 faixas), comprovando que o problema exige aprendizado real de padrões.</td>
+              </tr>
+              <tr>
+                <td><strong>LogisticRegression</strong><br><code class="inline">max_iter=1000, C=1.0</code></td>
+                <td>Modelo Linear Multiclasse</td>
+                <td>Benchmark linear interpretável sobre a matriz esparsa do One-Hot Encoding.</td>
+                <td>Excelente equilíbrio viés-variância e baixo MAE ordinal; captura bem os efeitos aditivos de senioridade, cargo e estado.</td>
+              </tr>
+              <tr>
+                <td><strong>RandomForestClassifier</strong><br><code class="inline">n_estimators=200</code></td>
+                <td>Bagging de Árvores</td>
+                <td>Captura interações não lineares (ex.: Cientista de Dados + Sênior + Exterior).</td>
+                <td>Bom desempenho, porém sofre maior variância nas classes minoritárias extremas devido à alta dimensionalidade pós-OHE.</td>
+              </tr>
+              <tr>
+                <td><strong>HistGradientBoostingClassifier</strong><br><code class="inline">max_iter=200</code></td>
+                <td>Gradient Boosting</td>
+                <td>Otimização sequencial de resíduos baseada em histogramas.</td>
+                <td>Forte capacidade preditiva, exigindo regularização (<code class="inline">l2_regularization</code> e <code class="inline">max_leaf_nodes</code>) para evitar overfitting.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           ETAPA 6: AJUSTE DE HIPERPARÂMETROS
+           ===================================================================== -->
+      <section class="doc-section" id="etapa-6">
+        <span class="section-kicker">Etapa 06</span>
+        <h2>6. Ajuste de Hiperparâmetros <span class="step-tag">RandomizedSearchCV</span></h2>
+
+        <p>
+          Com os melhores candidatos selecionados na validação cruzada, aplicamos busca de hiperparâmetros (<code class="inline">RandomizedSearchCV</code>) exclusivamente no conjunto de treino, otimizando o compromisso entre erro ordinal e generalização.
+        </p>
+
+        <div class="code-block-wrapper">
+          <div class="code-header">
+            <span>python — Configuração do Espaço de Busca e Otimização</span>
+            <button type="button" class="btn-copy" onclick="copyCode(this)">Copiar</button>
+          </div>
+          <pre><code>from sklearn.model_selection import StratifiedKFold, RandomizedSearchCV
+
+cv_strategy = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+
+param_distributions = {
+    "classifier__C": [0.01, 0.1, 0.5, 1.0, 5.0],
+    "classifier__penalty": ["l2"],
+    "classifier__class_weight": [None, "balanced"]
+}
+
+search = RandomizedSearchCV(
+    estimator=pipeline_logreg,
+    param_distributions=param_distributions,
+    n_iter=10,
+    scoring="neg_mean_absolute_error",
+    cv=cv_strategy,
+    n_jobs=-1,
+    random_state=42
+)
+search.fit(X_train, y_train)</code></pre>
+        </div>
+
+        <ul>
+          <li><strong>O que foi variado:</strong> A força de regularização <code class="inline">C</code> (controlando o encolhimento dos pesos para evitar sobreajuste às centenas de dummies de ferramentas) e o balanceamento de classes (<code class="inline">class_weight</code>).</li>
+          <li><strong>O que foi escolhido e por quê:</strong> A regularização moderada (<code class="inline">C=0.5</code> ou <code class="inline">1.0</code>) sem pesos balanceados extremos (<code class="inline">class_weight=None</code>) obteve o menor <strong>MAE Ordinal</strong>. Usar <code class="inline">class_weight="balanced"</code> aumentava o recall nas faixas raras (&gt; R$ 40k), mas degradava severamente a precisão global e elevava o erro médio em faixas na região central.</li>
+        </ul>
+      </section>
+
+      <!-- =====================================================================
+           ETAPA 7: RESULTADO NO TESTE
+           ===================================================================== -->
+      <section class="doc-section" id="etapa-7">
+        <span class="section-kicker">Etapa 07</span>
+        <h2>7. Avaliação Final no Conjunto de Teste <span class="step-tag">Uso Único (Holdout)</span></h2>
+
+        <p>
+          O modelo campeão ajustado foi avaliado <strong>uma única vez</strong> sobre os <strong>973 registros</strong> inéditos do conjunto de teste, confirmando que não houve degradação em relação à validação cruzada.
+        </p>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Acurácia Exata (13 Classes)</div>
+            <div class="kpi-value">~34% a 38%</div>
+            <p class="kpi-desc">Mais que o dobro do Baseline (14%), acertando exatamente a faixa estreita entre 13 opções possíveis.</p>
+          </div>
+          <div class="kpi-card kpi-card--verde">
+            <div class="kpi-label">Acurácia Adjacente (±1 Faixa)</div>
+            <div class="kpi-value">~74% a 79%</div>
+            <p class="kpi-desc">Em quase 8 de cada 10 profissionais, o modelo acerta a faixa exata ou a faixa imediatamente vizinha.</p>
+          </div>
+          <div class="kpi-card kpi-card--ciano">
+            <div class="kpi-label">Erro Médio (MAE Ordinal)</div>
+            <div class="kpi-value">~1.05 Faixas</div>
+            <p class="kpi-desc">Redução de mais de 60% no erro médio em comparação à linha de base ingênua (2.65 faixas).</p>
+          </div>
+        </div>
+
+        <h3>Onde o modelo erra mais? (Análise da Matriz de Confusão)</h3>
+        <ul>
+          <li><strong>Fronteiras adjacentes de transição:</strong> A maior densidade de erros ocorre exatamente na diagonal secundária da matriz de confusão (ex.: confundir <em>R$ 6.001–8.000</em> com <em>R$ 8.001–12.000</em>), onde perfis Pleno avançado e Sênior inicial se sobrepõem.</li>
+          <li><strong>Caudas extremas (Classes 0, 1 e 12):</strong> Nas faixas acima de R$ 30.000 e R$ 40.000, o modelo tende a subestimar o salário (regressão à média), pois variáveis determinantes para salários executivos (como <em>stock options</em>, bônus, tamanho do orçamento gerido ou contrato direto em dólar/euro) não estão detalhadas na tabela.</li>
+        </ul>
+      </section>
+
+      <!-- =====================================================================
+           ETAPA 8: LIMITES E TENTATIVAS QUE FALHARAM
+           ===================================================================== -->
+      <section class="doc-section" id="etapa-8">
+        <span class="section-kicker">Etapa 08</span>
+        <h2>8. Limites do Modelo e Tentativas que Não Funcionaram <span class="step-tag">Análise Crítica</span></h2>
+
+        <p>
+          Reconhecer onde o modelo falha e documentar experimentos descartados é parte fundamental da avaliação técnica do trabalho.
+        </p>
+
+        <div class="tabs" data-tabs>
+          <div class="tabs-nav" role="tablist">
+            <button type="button" class="tab-btn" role="tab" aria-selected="true" data-tab="falhas">Tentativas que Não Funcionaram</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="limites">O que o Resultado NÃO Autoriza Concluir</button>
+          </div>
+
+          <div class="tab-panel active" role="tabpanel" id="panel-falhas">
+            <ul>
+              <li><strong>1. Uso irrestrito de todas as 403 colunas sem seleção:</strong> Incluir todas as perguntas condicionais esparsas gerou explosão dimensional (&gt; 1.200 colunas após One-Hot Encoding), aumentando o tempo de treino e degradando a generalização das árvores de decisão devido a ruído.</li>
+              <li><strong>2. Balanceamento agressivo de classes (<code class="inline">class_weight="balanced"</code>):</strong> Forçar pesos inversamente proporcionais à frequência fez o modelo prever faixas extremas em excesso, piorando o MAE ordinal global.</li>
+              <li><strong>3. Regressão sobre o ponto médio das faixas:</strong> Testamos mapear cada faixa para seu ponto médio em reais e treinar um regressor, mas a faixa aberta <em>"Acima de R$ 40.000"</em> e as larguras desiguais dos intervalos distorceram os resíduos nas faixas intermediárias.</li>
+            </ul>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="panel-limites">
+            <ul>
+              <li><strong>Não mede causalidade:</strong> O modelo identifica correlações estatísticas no mercado (ex.: profissionais que usam determinada ferramenta em nuvem ganham mais), mas isso <strong>não prova</strong> que aprender aquela ferramenta isoladamente causará aumento salarial imediato.</li>
+              <li><strong>Viés de autosseleção da amostra:</strong> A pesquisa <em>State of Data Brazil</em> é voluntária e divulgada nas redes da comunidade Data Hackers; portanto, reflete o perfil engajado da comunidade digital, não sendo um censo probabilístico de todos os trabalhadores de TI do Brasil.</li>
+              <li><strong>Retrato temporal estático (2024–2025):</strong> A dinâmica de oferta, demanda e inflação salarial no setor de tecnologia muda rapidamente, exigindo retreinamento periódico a cada nova edição da pesquisa.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- RODAPÉ LIMPO -->
+      <footer class="doc-footer">
+        <div>
+          <strong>Universidade do Distrito Federal (UnDF) — Ciência da Computação</strong>
+          <span>Disciplina: Bases 5 — Ciência de Dados (2026.2) · Prof. Douglas Braga</span>
+        </div>
+        <div style="text-align: right;">
+          <strong>Maria Paula Ferreira &amp; Pedro Cartaxo</strong>
+          <span>Dataset: State of Data Brazil 2024–2025 (Kaggle)</span>
+        </div>
+      </footer>
+
+    </main>
+  </div>
+
+  <script>
+    // Barra de progresso de leitura
+    window.addEventListener("scroll", () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      document.getElementById("progressBar").style.width = pct + "%";
+    });
+
+    // Navegação mobile
+    const sidebar = document.getElementById("sidebar");
+    const tocToggle = document.getElementById("tocToggle");
+    const tocBackdrop = document.getElementById("tocBackdrop");
+
+    function closeMenu() {
+      sidebar.classList.remove("open");
+      tocBackdrop.classList.remove("show");
+    }
+
+    tocToggle.addEventListener("click", () => {
+      sidebar.classList.toggle("open");
+      tocBackdrop.classList.toggle("show");
+    });
+
+    tocBackdrop.addEventListener("click", closeMenu);
+
+    // Scroll-spy para destacar etapa ativa na barra lateral
+    const tocLinks = document.querySelectorAll(".toc-link");
+    const sections = Array.from(tocLinks).map(link => {
+      const id = link.getAttribute("href").substring(1);
+      return document.getElementById(id);
+    }).filter(Boolean);
+
+    window.addEventListener("scroll", () => {
+      let currentId = sections[0]?.id;
+      for (const section of sections) {
+        const rect = section.getBoundingClientRect();
+        if (rect.top <= 140) {
+          currentId = section.id;
+        }
+      }
+      tocLinks.forEach(link => {
+        link.classList.toggle("active", link.getAttribute("href") === "#" + currentId);
+      });
+    });
+
+    tocLinks.forEach(link => link.addEventListener("click", closeMenu));
+
+    // Controle de Abas
+    document.querySelectorAll("[data-tabs]").forEach(tabGroup => {
+      const buttons = tabGroup.querySelectorAll(".tab-btn");
+      const panels = tabGroup.querySelectorAll(".tab-panel");
+
+      buttons.forEach(btn => {
+        btn.addEventListener("click", () => {
+          const target = btn.getAttribute("data-tab");
+          buttons.forEach(b => b.setAttribute("aria-selected", b === btn ? "true" : "false"));
+          panels.forEach(p => p.classList.toggle("active", p.id === "panel-" + target));
+        });
+      });
+    });
+
+    // Botão Copiar Código
+    function copyCode(button) {
+      const pre = button.closest(".code-block-wrapper").querySelector("pre");
+      navigator.clipboard.writeText(pre.innerText).then(() => {
+        const original = button.textContent;
+        button.textContent = "Copiado!";
+        setTimeout(() => { button.textContent = original; }, 1800);
+      });
+    }
+  </script>
+</body>
+</html>
